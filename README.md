@@ -1,0 +1,248 @@
+# Fashion Product Classification
+
+A full-stack AI web app that classifies fashion product images using a CNN trained on the Fashion-MNIST dataset. The project includes model training, a FastAPI prediction backend, and a drag-and-drop frontend for uploading images and viewing ranked class probabilities.
+
+## Features
+
+- Train a CNN on Fashion-MNIST with TensorFlow/Keras
+- Classify uploaded product images into 10 fashion categories
+- FastAPI backend with health check and prediction endpoint
+- Browser-based frontend with image preview, drag-and-drop upload, light/dark theme, and confidence scores
+- Image preprocessing for real-world product photos
+- Training outputs for evaluation, including a classification report and confusion matrix
+
+## Tech Stack
+
+- Python 3.10+
+- TensorFlow/Keras
+- FastAPI
+- Uvicorn
+- Pillow
+- NumPy
+- scikit-learn
+- Matplotlib and Seaborn
+- HTML, CSS, JavaScript
+
+## Project Structure
+
+```text
+fashion-product-classification/
+  backend/
+    app.py
+    labels.py
+    model.py
+    utils.py
+  frontend/
+    assets/
+    index.html
+    main.js
+    style.css
+  model_training/
+    train.py
+    outputs/
+  models/
+    fashion_mnist_cnn.h5
+  requirements.txt
+  README.md
+```
+
+Generated files such as `.venv/`, `models/*.h5`, and `model_training/outputs/` are ignored by Git. Train the model locally after cloning the repository.
+
+## Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+cd YOUR-REPOSITORY
+```
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+On Windows PowerShell:
+
+```bash
+.venv\Scripts\activate
+```
+
+On macOS/Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Train the Model
+
+Run the training script from the project root:
+
+```bash
+python model_training/train.py
+```
+
+This will:
+
+- Download/load the Fashion-MNIST dataset
+- Normalize and reshape images for CNN input
+- Train the classification model
+- Save the trained model to `models/fashion_mnist_cnn.h5`
+- Save evaluation outputs under `model_training/outputs/`
+
+## Run the Backend
+
+Start the FastAPI server:
+
+```bash
+uvicorn backend.app:app --reload --host 127.0.0.1 --port 8001
+```
+
+If the `uvicorn` command does not work on Windows, use:
+
+```bash
+python -m uvicorn backend.app:app --reload --host 127.0.0.1 --port 8001
+```
+
+Backend URL:
+
+```text
+http://127.0.0.1:8001
+```
+
+API documentation:
+
+```text
+http://127.0.0.1:8001/docs
+```
+
+Health check:
+
+```text
+GET http://127.0.0.1:8001/health
+```
+
+Prediction endpoint:
+
+```text
+POST http://127.0.0.1:8001/predict
+```
+
+Example request:
+
+```bash
+curl -X POST "http://127.0.0.1:8001/predict" -F "file=@sample_image.png"
+```
+
+Example response:
+
+```json
+{
+  "prediction": "Sneaker",
+  "confidence": 0.95,
+  "probabilities": [
+    {
+      "label": "Sneaker",
+      "confidence": 0.95
+    }
+  ]
+}
+```
+
+## Run the Frontend
+
+Open a second terminal, activate the virtual environment, and run:
+
+```bash
+python -m http.server 5500 -d frontend
+```
+
+Visit:
+
+```text
+http://127.0.0.1:5500
+```
+
+Make sure the backend is running at `http://127.0.0.1:8001` before clicking **Predict Product**.
+
+The frontend API URL is configured in `frontend/main.js`:
+
+```javascript
+const API_URL = "http://127.0.0.1:8001/predict";
+```
+
+If you use a different backend port, update this value and refresh the browser.
+
+## Supported Classes
+
+The model predicts one of these Fashion-MNIST categories:
+
+```text
+0: T-shirt/top
+1: Trouser
+2: Pullover
+3: Dress
+4: Coat
+5: Sandal
+6: Shirt
+7: Sneaker
+8: Bag
+9: Ankle boot
+```
+
+## Image Preprocessing
+
+Uploaded images are prepared for Fashion-MNIST style inference by:
+
+- Applying EXIF orientation correction
+- Converting the image to grayscale
+- Applying autocontrast
+- Inverting bright-background images
+- Center-padding to a square
+- Resizing to `28x28`
+- Normalizing pixel values
+
+For best results, use a clean image with one centered fashion item on a plain background.
+
+## Common Issues
+
+If the backend says the model file is missing, train the model first:
+
+```bash
+python model_training/train.py
+```
+
+If port `8001` is already in use, run the backend on another port:
+
+```bash
+uvicorn backend.app:app --reload --host 127.0.0.1 --port 8002
+```
+
+Then update `API_URL` in `frontend/main.js` to use the same port.
+
+If a virtual environment was copied from another folder and `uvicorn` fails with a launcher error, recreate the environment or run:
+
+```bash
+python -m uvicorn backend.app:app --reload --host 127.0.0.1 --port 8001
+```
+
+## GitHub Upload Notes
+
+Before uploading to GitHub, do not commit:
+
+- `.venv/`
+- `__pycache__/`
+- `.keras/`
+- `models/*.h5`
+- `models/*.keras`
+- `model_training/outputs/`
+
+These files are already listed in `.gitignore`. The trained model can be regenerated by running the training script.
+

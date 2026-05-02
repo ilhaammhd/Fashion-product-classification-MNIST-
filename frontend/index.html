@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fashion Product Classification</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div class="brand-mark">F</div>
+          <div>
+            <span class="app-name">Fashion Vision</span>
+            <span class="app-meta">CNN classifier dashboard</span>
+          </div>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">
+            <span class="theme-toggle-icon" aria-hidden="true"></span>
+            <span id="theme-label">Dark</span>
+          </button>
+        </header>
+
+        <section class="intro">
+          <p class="eyebrow">Fashion-MNIST inference</p>
+          <h1>Classify product imagery with a compact vision model.</h1>
+          <p class="lede">
+            A polished AI workflow for testing clothing and accessory images against ten trained fashion categories.
+          </p>
+        </section>
+
+        <div class="classifier">
+          <div class="upload-panel">
+            <div class="panel-heading">
+              <span>Input</span>
+              <small>PNG, JPG, WEBP</small>
+            </div>
+
+            <label id="drop-zone" class="drop-zone" for="file-input">
+              <input id="file-input" type="file" accept="image/*" />
+              <span class="upload-icon" aria-hidden="true"></span>
+              <span class="upload-title">Drop product image</span>
+              <span class="upload-subtitle">or browse your files</span>
+            </label>
+
+            <div id="preview-wrap" class="preview-wrap hidden">
+              <img id="preview" alt="Uploaded product preview" />
+            </div>
+
+            <button id="predict-button" class="primary-button" type="button" disabled>
+              Predict Product
+            </button>
+            <p id="error-message" class="error-message" role="alert"></p>
+          </div>
+
+          <div class="results-panel">
+            <div class="panel-heading">
+              <span>Output</span>
+              <small>Live inference</small>
+            </div>
+
+            <div class="result-card">
+              <span class="result-label">Prediction</span>
+              <strong id="prediction">Waiting for image</strong>
+              <span id="confidence" class="confidence">Confidence will appear here</span>
+            </div>
+
+            <div class="probabilities">
+              <div class="probability-header">
+                <span>Class probabilities</span>
+                <span>Ranked confidence</span>
+              </div>
+              <div id="probability-list" class="probability-list">
+                <div class="empty-state">Upload an image to view the full probability distribution.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>
